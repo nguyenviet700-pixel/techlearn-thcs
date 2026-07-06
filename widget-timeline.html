@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widget: Lộ Trình – Công Nghệ THCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#0d0d20;color:#f1f5f9;padding:2rem 1rem}
+  h2{text-align:center;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.4rem}
+  .grad{background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{text-align:center;color:#94a3b8;margin-bottom:2.5rem;font-size:.9rem}
+  /* Timeline */
+  .tl{position:relative;max-width:860px;margin:0 auto}
+  .tl::before{
+    content:'';position:absolute;left:50%;top:0;bottom:0;
+    width:2px;background:linear-gradient(180deg,#7c3aed,#06b6d4,#10b981,#f59e0b);
+    transform:translateX(-50%);
+  }
+  .ti{display:flex;width:50%;padding:0 2.5rem 2.5rem;position:relative}
+  .ti.right{margin-left:50%}
+  .ti.left{justify-content:flex-end}
+  .dot{
+    position:absolute;width:16px;height:16px;border-radius:50%;top:.65rem;
+    box-shadow:0 0 0 4px #0d0d20,0 0 20px rgba(124,58,237,.5);
+  }
+  .ti.left .dot{right:-8px}
+  .ti.right .dot{left:-8px}
+  .d-purple{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  .d-blue{background:linear-gradient(135deg,#3b82f6,#06b6d4)}
+  .d-cyan{background:linear-gradient(135deg,#06b6d4,#10b981)}
+  .d-green{background:linear-gradient(135deg,#10b981,#84cc16)}
+  .box{
+    background:#16163a;border:1px solid rgba(255,255,255,.09);
+    border-radius:16px;padding:1.4rem;max-width:340px;width:100%;
+    transition:all .25s;cursor:default;
+  }
+  .box:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.4);border-color:rgba(124,58,237,.4)}
+  .year{
+    display:inline-block;font-size:.72rem;font-weight:700;
+    padding:.2rem .65rem;border-radius:20px;color:#fff;margin-bottom:.7rem;
+  }
+  .y6{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  .y7{background:linear-gradient(135deg,#3b82f6,#06b6d4)}
+  .y8{background:linear-gradient(135deg,#06b6d4,#10b981)}
+  .y9{background:linear-gradient(135deg,#10b981,#84cc16)}
+  .box h3{font-size:.98rem;font-weight:800;margin-bottom:.65rem}
+  .box ul{display:flex;flex-direction:column;gap:.35rem}
+  .box li{font-size:.82rem;color:#94a3b8;line-height:1.5}
+  /* Mobile */
+  @media(max-width:680px){
+    .tl::before{left:20px}
+    .ti{width:100%;margin-left:0!important;padding-left:4rem;padding-right:.5rem;justify-content:flex-start}
+    .ti.left .dot,.ti.right .dot{left:12px;right:auto}
+  }
+</style>
+</head>
+<body>
+<h2><span class="grad">Lộ Trình Học Tập THCS</span></h2>
+<p class="sub">🗓️ Từ cơ bản đến nâng cao – chương trình 4 năm theo chuẩn Bộ Giáo Dục</p>
+
+<div class="tl">
+  <!-- Lớp 6 -->
+  <div class="ti left">
+    <div class="dot d-purple"></div>
+    <div class="box">
+      <span class="year y6">Lớp 6 – Nhập Môn Công Nghệ</span>
+      <h3>🎒 Thế Giới Số & Văn Phòng</h3>
+      <ul>
+        <li>🖥️ Thiết bị số và cách hoạt động</li>
+        <li>🌐 Internet an toàn cho học sinh</li>
+        <li>📝 Soạn thảo văn bản Microsoft Word</li>
+        <li>📊 Bảng tính Excel và biểu đồ</li>
+        <li>🎨 Thiết kế đồ họa cơ bản</li>
+        <li>🎮 Lập trình Scratch – tạo game đầu tiên</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Lớp 7 -->
+  <div class="ti right">
+    <div class="dot d-blue"></div>
+    <div class="box">
+      <span class="year y7">Lớp 7 – Kỹ Thuật Cơ Bản</span>
+      <h3>🔧 Vẽ Kỹ Thuật & Điện Học</h3>
+      <ul>
+        <li>✏️ Vẽ kỹ thuật: 3 hình chiếu vuông góc</li>
+        <li>🏠 Thiết kế mặt bằng nhà ở</li>
+        <li>🔌 Mạch điện và an toàn điện gia đình</li>
+        <li>🌱 Công nghệ trong nông nghiệp sạch</li>
+        <li>🖱️ Trình bày PowerPoint chuyên nghiệp</li>
+        <li>⚙️ Cơ khí: chi tiết máy và mối ghép</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Lớp 8 -->
+  <div class="ti left">
+    <div class="dot d-cyan"></div>
+    <div class="box">
+      <span class="year y8">Lớp 8 – Lập Trình & Điện Tử</span>
+      <h3>💻 Code Python & Mạch Điện</h3>
+      <ul>
+        <li>🐍 Lập trình Python từ số không</li>
+        <li>💡 Lắp ráp mạch điện tử với LED, điện trở</li>
+        <li>☀️ Năng lượng tái tạo – pin mặt trời, gió</li>
+        <li>🔩 Cơ khí: truyền động và biến đổi chuyển động</li>
+        <li>📱 Tạo app với MIT App Inventor</li>
+        <li>🌐 Mạng máy tính và bảo mật thông tin</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Lớp 9 -->
+  <div class="ti right">
+    <div class="dot d-green"></div>
+    <div class="box">
+      <span class="year y9">Lớp 9 – Robotics & Tương Lai</span>
+      <h3>🤖 Arduino, AI & IoT</h3>
+      <ul>
+        <li>🤖 Xây dựng Robot với Arduino Uno</li>
+        <li>🧠 Trí tuệ nhân tạo (AI) cơ bản</li>
+        <li>🏭 Tự động hóa công nghiệp 4.0</li>
+        <li>☁️ IoT: kết nối thiết bị lên Internet</li>
+        <li>🚀 Dự án STEM tổng hợp cuối cấp</li>
+        <li>🔐 An toàn thông tin và đạo đức số</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

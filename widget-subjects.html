@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widget: Chủ Đề Học – Công Nghệ THCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#0d0d20;color:#f1f5f9;padding:2rem 1rem}
+  h2{text-align:center;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:.5rem}
+  .sub{text-align:center;color:#94a3b8;margin-bottom:2rem;font-size:.95rem}
+  .grad{background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  /* TABS */
+  .tabs{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:.3rem;
+    padding:1rem 1.5rem;background:#16163a;border:2px solid rgba(255,255,255,.08);
+    border-radius:14px;cursor:pointer;transition:all .25s;min-width:120px;
+    font-family:inherit;color:#94a3b8;
+  }
+  .tab.active,.tab:hover{background:#1e1e4a;border-color:#7c3aed;color:#f1f5f9;transform:translateY(-3px);box-shadow:0 8px 24px rgba(124,58,237,.25)}
+  .tab-icon{font-size:1.75rem}
+  .tab-num{font-size:1rem;font-weight:700;color:#f1f5f9}
+  .tab-label{font-size:.72rem;color:#64748b}
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+  .card{
+    background:#16163a;border:1px solid rgba(255,255,255,.08);border-radius:16px;
+    padding:1.5rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.4);border-color:#7c3aed}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.9rem}
+  .icon{font-size:2.25rem}
+  .grade-badge{font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
+  .card-title{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+  .card-desc{font-size:.82rem;color:#94a3b8;line-height:1.6;margin-bottom:1rem}
+  .card-meta{display:flex;gap:.85rem;margin-bottom:.9rem}
+  .meta-item{font-size:.76rem;color:#64748b}
+  .prog-wrap{margin-top:.5rem}
+  .prog-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-bottom:.3rem}
+  .prog-fill{height:100%;background:linear-gradient(135deg,#7c3aed,#06b6d4);border-radius:2px;transition:width 1s ease}
+  .prog-label{font-size:.72rem;color:#64748b}
+  .hidden{display:none}
+  @media(max-width:500px){.tabs{gap:.5rem}.tab{min-width:90px;padding:.75rem 1rem}}
+</style>
+</head>
+<body>
+<h2><span class="grad">Chủ Đề Học Tập</span></h2>
+<p class="sub">Chọn khối lớp để xem các chủ đề phù hợp</p>
+
+<div class="tabs">
+  <button class="tab active" data-grade="6" onclick="switchGrade(6,this)">
+    <span class="tab-icon">🎒</span><span class="tab-num">Lớp 6</span><span class="tab-label">Nhập môn</span>
+  </button>
+  <button class="tab" data-grade="7" onclick="switchGrade(7,this)">
+    <span class="tab-icon">🔧</span><span class="tab-num">Lớp 7</span><span class="tab-label">Kỹ thuật</span>
+  </button>
+  <button class="tab" data-grade="8" onclick="switchGrade(8,this)">
+    <span class="tab-icon">💻</span><span class="tab-num">Lớp 8</span><span class="tab-label">Lập trình</span>
+  </button>
+  <button class="tab" data-grade="9" onclick="switchGrade(9,this)">
+    <span class="tab-icon">🤖</span><span class="tab-num">Lớp 9</span><span class="tab-label">Robotics</span>
+  </button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const DATA = {
+  6:[
+    {icon:'🖥️',title:'Thế Giới Số Quanh Ta',desc:'Khám phá thiết bị số trong cuộc sống: máy tính, điện thoại, máy tính bảng và cách chúng hoạt động.',lessons:8,time:'4 tuần',prog:75},
+    {icon:'🌐',title:'Internet & An Toàn Mạng',desc:'Sử dụng Internet an toàn, nhận biết và phòng tránh các nguy cơ trực tuyến cho học sinh.',lessons:6,time:'3 tuần',prog:60},
+    {icon:'📝',title:'Soạn Thảo Văn Bản',desc:'Thành thạo Microsoft Word – định dạng, chèn ảnh, tạo bảng và in ấn tài liệu đúng cách.',lessons:10,time:'5 tuần',prog:90},
+    {icon:'📊',title:'Bảng Tính Excel Cơ Bản',desc:'Tạo bảng tính, sử dụng công thức SUM, AVERAGE và vẽ biểu đồ từ dữ liệu thực tế.',lessons:8,time:'4 tuần',prog:45},
+    {icon:'🎨',title:'Thiết Kế Đồ Họa Cơ Bản',desc:'Sáng tạo với phần mềm vẽ: tạo ảnh bìa, poster đơn giản và hiệu chỉnh ảnh.',lessons:6,time:'3 tuần',prog:30},
+    {icon:'🎮',title:'Nhập Môn Lập Trình Scratch',desc:'Tạo game và hoạt hình tương tác đầu tiên với ngôn ngữ lập trình kéo thả Scratch.',lessons:10,time:'5 tuần',prog:20},
+  ],
+  7:[
+    {icon:'✏️',title:'Vẽ Kỹ Thuật Cơ Bản',desc:'Đọc và vẽ bản vẽ kỹ thuật: hình chiếu đứng, bằng, cạnh và mặt cắt đơn giản.',lessons:9,time:'4.5 tuần',prog:55},
+    {icon:'🏠',title:'Thiết Kế Nhà Ở',desc:'Tìm hiểu cấu trúc ngôi nhà, đọc bản vẽ mặt bằng và thực hành thiết kế phòng ở.',lessons:7,time:'3.5 tuần',prog:40},
+    {icon:'🔌',title:'Điện Trong Gia Đình',desc:'Mạch điện gia đình, an toàn điện, lắp công tắc – ổ cắm và xử lý sự cố đơn giản.',lessons:11,time:'5.5 tuần',prog:70},
+    {icon:'🌱',title:'Công Nghệ Nông Nghiệp',desc:'Ứng dụng công nghệ hiện đại vào trồng trọt sạch, chăn nuôi và nhà kính thông minh.',lessons:8,time:'4 tuần',prog:25},
+    {icon:'🖱️',title:'Trình Bày Powerpoint',desc:'Tạo bài thuyết trình chuyên nghiệp với slide đẹp, hiệu ứng chuyển trang và sơ đồ.',lessons:6,time:'3 tuần',prog:80},
+    {icon:'⚙️',title:'Cơ Khí Đại Cương',desc:'Các chi tiết máy cơ bản, mối ghép ren vít và nguyên lý truyền động trong máy móc.',lessons:9,time:'4.5 tuần',prog:15},
+  ],
+  8:[
+    {icon:'🐍',title:'Lập Trình Python',desc:'Học Python từ đầu: biến, kiểu dữ liệu, vòng lặp for/while, hàm và xử lý danh sách.',lessons:14,time:'7 tuần',prog:65},
+    {icon:'💡',title:'Mạch Điện Tử',desc:'Thiết kế mạch với điện trở, tụ điện, LED; đọc sơ đồ mạch và lắp ráp thực tế.',lessons:10,time:'5 tuần',prog:50},
+    {icon:'☀️',title:'Năng Lượng Tái Tạo',desc:'Năng lượng mặt trời, gió, nước và ứng dụng vào đời sống – giải pháp năng lượng xanh.',lessons:8,time:'4 tuần',prog:35},
+    {icon:'🔩',title:'Cơ Khí Ứng Dụng',desc:'Truyền động bánh răng, đai truyền, biến đổi chuyển động quay – tịnh tiến trong máy.',lessons:9,time:'4.5 tuần',prog:45},
+    {icon:'📱',title:'Lập Trình Ứng Dụng',desc:'Tạo app di động với MIT App Inventor: giao diện, sự kiện và kết nối thiết bị thực.',lessons:12,time:'6 tuần',prog:20},
+    {icon:'🌐',title:'Mạng Máy Tính',desc:'Cách mạng LAN/Internet hoạt động, địa chỉ IP, router và bảo mật thông tin cơ bản.',lessons:7,time:'3.5 tuần',prog:60},
+  ],
+  9:[
+    {icon:'🤖',title:'Robotics với Arduino',desc:'Lắp ráp và lập trình robot thật với Arduino Uno, cảm biến siêu âm và servo motor.',lessons:16,time:'8 tuần',prog:40},
+    {icon:'🧠',title:'Trí Tuệ Nhân Tạo',desc:'Khái niệm AI và Machine Learning: nhận diện hình ảnh, xử lý ngôn ngữ tự nhiên cơ bản.',lessons:10,time:'5 tuần',prog:25},
+    {icon:'🏭',title:'Tự Động Hóa',desc:'Dây chuyền sản xuất tự động, PLC cơ bản và robot công nghiệp trong cách mạng 4.0.',lessons:8,time:'4 tuần',prog:55},
+    {icon:'☁️',title:'IoT & Điện Toán Đám Mây',desc:'Kết nối Arduino/ESP32 lên Internet, gửi dữ liệu cảm biến lên cloud và điều khiển từ xa.',lessons:11,time:'5.5 tuần',prog:30},
+    {icon:'🚀',title:'Dự Án STEM Cuối Cấp',desc:'Tổng hợp kiến thức 4 năm: thiết kế, xây dựng và thuyết trình dự án STEM hoàn chỉnh.',lessons:12,time:'6 tuần',prog:15},
+    {icon:'🔐',title:'An Toàn Thông Tin',desc:'Mã hóa dữ liệu, bảo mật mạng, nhận biết tấn công mạng và đạo đức trong không gian số.',lessons:7,time:'3.5 tuần',prog:70},
+  ],
+};
+let currentGrade=6;
+function switchGrade(g,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentGrade=g;
+  render();
+}
+function render(){
+  const d=DATA[currentGrade];
+  document.getElementById('grid').innerHTML=d.map(s=>`
+    <div class="card" onclick="this.style.borderColor='#06b6d4'">
+      <div class="card-top">
+        <span class="icon">${s.icon}</span>
+        <span class="grade-badge">Lớp ${currentGrade}</span>
+      </div>
+      <div class="card-title">${s.title}</div>
+      <div class="card-desc">${s.desc}</div>
+      <div class="card-meta">
+        <span class="meta-item">📚 ${s.lessons} bài</span>
+        <span class="meta-item">⏱ ${s.time}</span>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-bar"><div class="prog-fill" style="width:${s.prog}%"></div></div>
+        <div class="prog-label">Tiến độ: ${s.prog}%</div>
+      </div>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

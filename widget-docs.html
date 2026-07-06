@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widget: Tài Liệu – Công Nghệ THCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#0d0d20;color:#f1f5f9;padding:2rem 1rem}
+  h2{text-align:center;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.4rem}
+  .grad{background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{text-align:center;color:#94a3b8;margin-bottom:1.5rem;font-size:.9rem}
+  /* Filter */
+  .filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.75rem}
+  .fbtn{
+    padding:.45rem 1.1rem;background:#16163a;border:1.5px solid rgba(255,255,255,.09);
+    color:#94a3b8;border-radius:30px;font-size:.82rem;font-weight:500;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .fbtn.active,.fbtn:hover{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border-color:transparent}
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+  .doc-card{
+    display:flex;align-items:center;gap:.9rem;
+    background:#16163a;border:1px solid rgba(255,255,255,.08);border-radius:14px;
+    padding:1.1rem 1.25rem;cursor:pointer;transition:all .2s;
+  }
+  .doc-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.4);border-color:#06b6d4}
+  .doc-icon{font-size:2.25rem;flex-shrink:0}
+  .doc-info{flex:1;min-width:0}
+  .doc-title{font-size:.88rem;font-weight:700;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .doc-meta{font-size:.74rem;color:#64748b;margin-bottom:.3rem}
+  .doc-desc{font-size:.76rem;color:#94a3b8;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .doc-btn{
+    width:34px;height:34px;flex-shrink:0;
+    background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#22d3ee;font-size:.85rem;transition:all .2s;cursor:pointer;font-family:inherit;
+  }
+  .doc-card:hover .doc-btn{background:#06b6d4;color:#fff}
+  /* Type badge */
+  .type-badge{display:inline-block;font-size:.62rem;font-weight:700;padding:.1rem .45rem;border-radius:8px;margin-bottom:.25rem}
+  .tb-pdf{background:rgba(239,68,68,.2);color:#f87171}
+  .tb-doc{background:rgba(59,130,246,.2);color:#60a5fa}
+  .tb-ppt{background:rgba(245,158,11,.2);color:#fbbf24}
+  .tb-vid{background:rgba(16,185,129,.2);color:#34d399}
+  .tb-img{background:rgba(168,85,247,.2);color:#c084fc}
+  .tb-xls{background:rgba(34,197,94,.2);color:#4ade80}
+  .hidden{display:none!important}
+  @media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h2><span class="grad">Kho Tài Liệu Miễn Phí</span></h2>
+<p class="sub">📁 Tải về và sử dụng miễn phí toàn bộ tài liệu học tập</p>
+
+<div class="filters">
+  <button class="fbtn active" data-f="all" onclick="filter('all',this)">Tất cả</button>
+  <button class="fbtn" data-f="pdf" onclick="filter('pdf',this)">📄 PDF</button>
+  <button class="fbtn" data-f="ppt" onclick="filter('ppt',this)">📊 PowerPoint</button>
+  <button class="fbtn" data-f="doc" onclick="filter('doc',this)">📝 Word</button>
+  <button class="fbtn" data-f="vid" onclick="filter('vid',this)">🎬 Video</button>
+  <button class="fbtn" data-f="img" onclick="filter('img',this)">🗺️ Sơ đồ</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+// Thay URL bằng link Google Drive thực của bạn
+const DOCS=[
+  {icon:'📄',title:'Đề cương Công Nghệ 6 – HK1 2025',meta:'PDF • 2.4 MB',type:'pdf',desc:'Toàn bộ nội dung thi HK1 lớp 6: thiết bị số, soạn thảo, Internet an toàn.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📄',title:'Đề cương Công Nghệ 7 – HK1 2025',meta:'PDF • 1.8 MB',type:'pdf',desc:'Ôn tập thi HK1 lớp 7: vẽ kỹ thuật, điện gia đình, cơ khí cơ bản.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📄',title:'Đề cương Công Nghệ 8 – HK1 2025',meta:'PDF • 3.1 MB',type:'pdf',desc:'Nội dung ôn thi HK1 lớp 8: Python, mạch điện tử, năng lượng tái tạo.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📄',title:'Đề cương Công Nghệ 9 – HK1 2025',meta:'PDF • 2.9 MB',type:'pdf',desc:'Ôn tập lớp 9: Arduino, IoT, tự động hóa và dự án STEM.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📄',title:'Bộ đề trắc nghiệm HK1 (Lớp 6–9)',meta:'PDF • 4.2 MB',type:'pdf',desc:'120 câu hỏi trắc nghiệm có đáp án, phân loại theo lớp và chủ đề.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📊',title:'Slide bài giảng: Thiết bị số lớp 6',meta:'PPTX • 8.5 MB',type:'ppt',desc:'Bài giảng đầy đủ với hình ảnh minh họa về các thiết bị số trong cuộc sống.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📊',title:'Slide: Vẽ kỹ thuật – Lớp 7',meta:'PPTX • 12.3 MB',type:'ppt',desc:'Bài giảng vẽ kỹ thuật với hình minh họa chi tiết 3 hình chiếu vuông góc.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📊',title:'Slide: Python cơ bản – Lớp 8',meta:'PPTX • 6.7 MB',type:'ppt',desc:'Từ cài đặt Python đến viết chương trình đầu tiên, vòng lặp và hàm.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📝',title:'Bài tập thực hành Word – Lớp 6',meta:'DOCX • 1.1 MB',type:'doc',desc:'15 bài tập thực hành soạn thảo Word từ cơ bản đến nâng cao có hướng dẫn.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'📝',title:'Đề kiểm tra 1 tiết – CT8 HK1',meta:'DOCX • 0.5 MB',type:'doc',desc:'Đề kiểm tra có ma trận đề, đáp án và hướng dẫn chấm chi tiết.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'🎬',title:'Video: Hướng dẫn lắp mạch LED',meta:'MP4 • YouTube',type:'vid',desc:'Hướng dẫn từng bước lắp mạch đèn LED với điện trở – dành cho lớp 8.',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'},
+  {icon:'🎬',title:'Video: Lập trình Arduino Robot',meta:'MP4 • YouTube',type:'vid',desc:'Xây dựng robot dò đường hoàn chỉnh từ lắp ráp đến lập trình Arduino.',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'},
+  {icon:'🗺️',title:'Sơ đồ tư duy: Vẽ kỹ thuật – L7',meta:'PNG • 1.2 MB',type:'img',desc:'Tổng hợp toàn bộ kiến thức vẽ kỹ thuật lớp 7 dạng mindmap màu sắc.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'🗺️',title:'Sơ đồ tư duy: Python – Lớp 8',meta:'PNG • 0.9 MB',type:'img',desc:'Tóm tắt cú pháp Python, kiểu dữ liệu và vòng lặp dạng sơ đồ màu sắc.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+  {icon:'🗺️',title:'Sơ đồ: Cấu tạo máy tính – L6',meta:'PNG • 0.7 MB',type:'img',desc:'Sơ đồ tư duy cấu tạo máy tính: phần cứng, phần mềm, bộ nhớ, CPU.',url:'https://drive.google.com/file/d/1BxiMVs0XRA5nZMj-8RuqxFDGMSH5MvH/view'},
+];
+
+const TYPE_BADGE={pdf:'tb-pdf',doc:'tb-doc',ppt:'tb-ppt',vid:'tb-vid',img:'tb-img',xls:'tb-xls'};
+const TYPE_LABEL={pdf:'PDF',doc:'WORD',ppt:'PPT',vid:'VIDEO',img:'ẢNH',xls:'EXCEL'};
+
+function filter(f,el){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  render(f);
+}
+function render(f='all'){
+  const d=f==='all'?DOCS:DOCS.filter(x=>x.type===f);
+  document.getElementById('grid').innerHTML=d.map(doc=>`
+    <div class="doc-card" onclick="window.open('${doc.url}','_blank')">
+      <span class="doc-icon">${doc.icon}</span>
+      <div class="doc-info">
+        <span class="type-badge ${TYPE_BADGE[doc.type]||'tb-pdf'}">${TYPE_LABEL[doc.type]||'TL'}</span>
+        <div class="doc-title" title="${doc.title}">${doc.title}</div>
+        <div class="doc-meta">${doc.meta}</div>
+        <div class="doc-desc">${doc.desc}</div>
+      </div>
+      <button class="doc-btn" title="Mở tài liệu">↗</button>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

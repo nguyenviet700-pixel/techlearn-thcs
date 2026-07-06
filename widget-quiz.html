@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widget: Trắc Nghiệm – Công Nghệ THCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#0d0d20;color:#f1f5f9;padding:2rem 1rem}
+  h2{text-align:center;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem}
+  .grad{background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{text-align:center;color:#94a3b8;margin-bottom:2rem;font-size:.9rem}
+  .container{max-width:680px;margin:0 auto}
+  .card{background:#16163a;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  /* Header */
+  .qh{padding:1.25rem 1.5rem 0}
+  .prog-bar{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-bottom:.85rem}
+  .prog-fill{height:100%;background:linear-gradient(135deg,#7c3aed,#06b6d4);border-radius:3px;transition:width .5s ease}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem}
+  .q-counter{color:#94a3b8;font-weight:500}
+  .q-score{color:#f59e0b;font-weight:700}
+  /* Body */
+  .qb{padding:1.75rem 1.5rem}
+  .topic-tag{display:inline-block;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);color:#22d3ee;font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;margin-bottom:1rem}
+  .question{font-size:1.1rem;font-weight:700;line-height:1.5;margin-bottom:1.5rem}
+  .options{display:grid;gap:.65rem}
+  .opt{
+    display:flex;align-items:center;gap:.7rem;
+    padding:.85rem 1.1rem;background:rgba(255,255,255,.04);
+    border:1.5px solid rgba(255,255,255,.09);border-radius:10px;
+    cursor:pointer;transition:all .2s;font-family:inherit;color:#f1f5f9;
+    font-size:.92rem;font-weight:500;text-align:left;
+  }
+  .opt:hover:not(:disabled){background:rgba(124,58,237,.15);border-color:#7c3aed;transform:translateX(4px)}
+  .opt.correct{background:rgba(16,185,129,.2);border-color:#10b981;color:#10b981}
+  .opt.wrong{background:rgba(239,68,68,.15);border-color:#ef4444;color:#ef4444}
+  .opt:disabled{cursor:not-allowed}
+  .letter{
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;flex-shrink:0;font-family:'Courier New',monospace;
+  }
+  .opt.correct .letter{background:#10b981;color:#fff}
+  .opt.wrong .letter{background:#ef4444;color:#fff}
+  /* Explain */
+  .explain{
+    margin-top:1rem;padding:.85rem 1.1rem;
+    background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);
+    border-radius:10px;font-size:.85rem;color:#94a3b8;line-height:1.6;
+    display:none;
+  }
+  /* Footer */
+  .qf{padding:1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,.07)}
+  .btn-next{
+    width:100%;padding:.95rem;background:linear-gradient(135deg,#7c3aed,#06b6d4);
+    color:#fff;font-weight:700;font-size:1rem;border:none;border-radius:10px;
+    cursor:pointer;transition:all .2s;font-family:inherit;
+  }
+  .btn-next:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.4)}
+  .btn-next:disabled{opacity:.35;cursor:not-allowed}
+  /* Result */
+  .result{text-align:center;padding:2.5rem 1.5rem;display:none}
+  .r-icon{font-size:5rem;margin-bottom:1rem}
+  .r-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem}
+  .r-score{font-size:2.25rem;font-weight:900;background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.4rem}
+  .r-msg{color:#94a3b8;margin-bottom:1.75rem;font-size:.95rem}
+  .btn-retry{padding:.85rem 2.25rem;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;border:none;border-radius:50px;cursor:pointer;transition:all .2s;font-family:inherit;font-size:.95rem}
+  .btn-retry:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.4)}
+</style>
+</head>
+<body>
+<h2><span class="grad">Kiểm Tra Kiến Thức</span></h2>
+<p class="sub">🧠 Trả lời 5 câu hỏi ngẫu nhiên và xem kết quả của bạn</p>
+
+<div class="container">
+  <div class="card" id="qcard">
+    <div class="qh">
+      <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+      <div class="qmeta">
+        <span class="q-counter" id="qc">Câu 1 / 5</span>
+        <span class="q-score" id="qs">⭐ 0 điểm</span>
+      </div>
+    </div>
+    <div class="qb">
+      <div class="topic-tag" id="qtag">Công nghệ THCS</div>
+      <div class="question" id="qq">Đang tải câu hỏi...</div>
+      <div class="options" id="qopts"></div>
+      <div class="explain" id="qexpl"></div>
+    </div>
+    <div class="qf">
+      <button class="btn-next" id="bnext" disabled onclick="nextQ()">Câu tiếp theo →</button>
+    </div>
+  </div>
+  <div class="result" id="result">
+    <div class="r-icon" id="ri"></div>
+    <div class="r-title" id="rt"></div>
+    <div class="r-score" id="rs"></div>
+    <div class="r-msg" id="rm"></div>
+    <button class="btn-retry" onclick="init()">🔄 Làm lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+const ALL=[
+  {topic:'Công nghệ 6',q:'Đơn vị cơ bản đo dung lượng lưu trữ thông tin trong máy tính là gì?',opts:['Byte (B)','Pixel (px)','Hertz (Hz)','Watt (W)'],ans:0,ex:'Byte là đơn vị cơ bản lưu trữ thông tin số. 1 Byte = 8 bit. Các đơn vị lớn hơn: KB, MB, GB, TB.'},
+  {topic:'Công nghệ 6',q:'Phần mềm nào sau đây dùng để soạn thảo văn bản?',opts:['Microsoft Excel','Microsoft Word','Adobe Photoshop','VLC Media Player'],ans:1,ex:'Microsoft Word là phần mềm soạn thảo văn bản phổ biến nhất, dùng để tạo và chỉnh sửa tài liệu văn bản.'},
+  {topic:'Công nghệ 6',q:'Khi gặp thông tin lạ trên mạng, học sinh nên làm gì?',opts:['Chia sẻ ngay cho bạn bè','Bấm vào đường link lạ','Báo cho cha mẹ/giáo viên','Xóa toàn bộ tài khoản'],ans:2,ex:'Khi gặp thông tin đáng ngờ trên mạng, luôn báo cho người lớn (cha mẹ, giáo viên) để được hỗ trợ xử lý an toàn.'},
+  {topic:'Công nghệ 7',q:'Trong bản vẽ kỹ thuật, hình chiếu đứng thể hiện vật thể từ hướng nào?',opts:['Từ trên xuống','Từ phía trước','Từ bên cạnh','Từ phía sau'],ans:1,ex:'Hình chiếu đứng (hình chiếu từ trước) là hình chiếu quan trọng nhất, thể hiện chiều dài và chiều cao của vật thể.'},
+  {topic:'Công nghệ 7',q:'Loại điện nào được sử dụng trong mạng điện gia đình tại Việt Nam?',opts:['Điện một chiều 5V','Điện xoay chiều 220V','Điện một chiều 12V','Điện xoay chiều 110V'],ans:1,ex:'Mạng điện gia đình tại Việt Nam dùng điện xoay chiều (AC) 220V – 50Hz, khác với Mỹ dùng 110V.'},
+  {topic:'Công nghệ 7',q:'Cây trồng trong nhà kính thông minh được điều chỉnh bởi yếu tố nào?',opts:['Chỉ ánh sáng mặt trời','Nhiệt độ, độ ẩm, ánh sáng tự động','Chỉ lượng nước tưới','Người nông dân điều chỉnh thủ công'],ans:1,ex:'Nhà kính thông minh sử dụng cảm biến và hệ thống điều khiển tự động để tối ưu hóa nhiệt độ, độ ẩm, ánh sáng và tưới tiêu.'},
+  {topic:'Công nghệ 8',q:'Lệnh nào trong Python dùng để in ra màn hình?',opts:['echo()','console.log()','print()','WriteLine()'],ans:2,ex:'print() là hàm cơ bản nhất trong Python để hiển thị kết quả. Ví dụ: print("Xin chào!") sẽ in ra Xin chào!'},
+  {topic:'Công nghệ 8',q:'Trong mạch điện tử, linh kiện nào dùng để phát sáng?',opts:['Điện trở (Resistor)','Tụ điện (Capacitor)','LED (Diode phát quang)','Biến trở (Potentiometer)'],ans:2,ex:'LED (Light Emitting Diode) là diode phát quang, phát ra ánh sáng khi có dòng điện chạy qua. LED tiêu thụ ít điện và bền.'},
+  {topic:'Công nghệ 8',q:'Vòng lặp nào trong Python lặp một số lần cố định?',opts:['while True','for i in range()','do...while','loop forever'],ans:1,ex:'Vòng lặp for...in range() lặp một số lần cố định. Ví dụ: for i in range(5): sẽ lặp đúng 5 lần với i từ 0 đến 4.'},
+  {topic:'Công nghệ 9',q:'Bo mạch nào phổ biến nhất dùng để học Robotics trong trường học?',opts:['Raspberry Pi 5','Arduino Uno','Intel NUC','NVIDIA Jetson Nano'],ans:1,ex:'Arduino Uno là bo mạch lập trình phổ biến nhất trong giáo dục vì: giá rẻ (~150.000đ), dễ lập trình, tài liệu phong phú.'},
+  {topic:'Công nghệ 9',q:'IoT là viết tắt của cụm từ nào?',opts:['Internet of Things','Input Output Technology','Interactive Online Tools','Intelligent Operating System'],ans:0,ex:'IoT – Internet of Things (Internet Vạn Vật) là hệ thống kết nối các thiết bị thực tế (cảm biến, máy móc) với Internet để trao đổi dữ liệu.'},
+  {topic:'Công nghệ 9',q:'Trong trí tuệ nhân tạo (AI), "học máy" (Machine Learning) có nghĩa là?',opts:['Máy tính tự sửa chữa','Máy tự học từ dữ liệu mà không cần lập trình cụ thể','Máy tính học tiếng người','Chương trình dạy học cho máy tính'],ans:1,ex:'Machine Learning là nhánh của AI, cho phép máy tính học hỏi và cải thiện hiệu suất từ kinh nghiệm (dữ liệu) mà không cần lập trình chi tiết.'},
+];
+
+let qs=[],ci=0,score=0,answered=false;
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function init(){
+  qs=shuffle(ALL).slice(0,5);ci=0;score=0;answered=false;
+  document.getElementById('qcard').style.display='';
+  document.getElementById('result').style.display='none';
+  render();
+}
+
+function render(){
+  const q=qs[ci],tot=qs.length;
+  document.getElementById('pf').style.width=(ci/tot*100)+'%';
+  document.getElementById('qc').textContent=`Câu ${ci+1} / ${tot}`;
+  document.getElementById('qs').textContent=`⭐ ${score} điểm`;
+  document.getElementById('qtag').textContent=q.topic;
+  document.getElementById('qq').textContent=q.q;
+  const LTRS=['A','B','C','D'];
+  document.getElementById('qopts').innerHTML=q.opts.map((o,i)=>`
+    <button class="opt" id="o${i}" onclick="pick(${i})">
+      <span class="letter">${LTRS[i]}</span><span>${o}</span>
+    </button>`).join('');
+  document.getElementById('qexpl').style.display='none';
+  document.getElementById('qexpl').textContent='';
+  answered=false;
+  const nb=document.getElementById('bnext');
+  nb.disabled=true;
+  nb.textContent=ci===tot-1?'Xem kết quả 🏆':'Câu tiếp theo →';
+}
+
+window.pick=function(i){
+  if(answered)return;
+  answered=true;
+  const q=qs[ci];
+  document.querySelectorAll('.opt').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.ans)b.classList.add('correct');
+    else if(j===i&&i!==q.ans)b.classList.add('wrong');
+  });
+  if(i===q.ans){score+=20;document.getElementById('qs').textContent=`⭐ ${score} điểm`}
+  const ex=document.getElementById('qexpl');
+  ex.textContent='💡 '+q.ex;ex.style.display='block';
+  document.getElementById('bnext').disabled=false;
+};
+
+window.nextQ=function(){
+  ci++;
+  if(ci<qs.length)render();
+  else showResult();
+};
+
+function showResult(){
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('qcard').style.display='none';
+  const r=document.getElementById('result');
+  r.style.display='block';
+  let icon='😢',title='Cần cố gắng thêm!',msg='Đừng nản lòng! Ôn lại bài và thử lại nhé 💪';
+  if(score>=80){icon='🏆';title='Xuất sắc!';msg='Bạn thật sự giỏi! Tiếp tục phát huy nhé 🎉'}
+  else if(score>=60){icon='🎉';title='Tốt lắm!';msg='Kết quả tốt! Ôn thêm một chút là hoàn hảo 👍'}
+  else if(score>=40){icon='💪';title='Khá rồi!';msg='Cố gắng thêm một chút để đạt điểm cao hơn nhé!'}
+  document.getElementById('ri').textContent=icon;
+  document.getElementById('rt').textContent=title;
+  document.getElementById('rs').textContent=`${score} / 100 điểm`;
+  document.getElementById('rm').textContent=msg;
+}
+init();
+</script>
+</body>
+</html>

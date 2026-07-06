@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Widget: Hero Banner – Công Nghệ THCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#0a0a1a;overflow-x:hidden}
+  .hero{
+    min-height:420px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#0a0a1a 0%,#1a0a3e 40%,#0a1a3e 100%);
+    position:relative;overflow:hidden;padding:2rem 1rem;
+  }
+  .circuit{
+    position:absolute;inset:0;opacity:0.07;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.5) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(124,58,237,0.5) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  .glow1{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(rgba(124,58,237,0.25),transparent 70%);top:-100px;left:-100px}
+  .glow2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(rgba(6,182,212,0.2),transparent 70%);bottom:-80px;right:-80px}
+  .hero-content{position:relative;z-index:1;text-align:center;max-width:750px}
+  .badge{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);
+    color:#22d3ee;font-size:.8rem;font-weight:600;
+    padding:.35rem .9rem;border-radius:30px;margin-bottom:1.2rem;
+    animation:fadeup .6s ease forwards;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulse 2s infinite}
+  .title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.12;margin-bottom:1rem;color:#f1f5f9;letter-spacing:-.02em;animation:fadeup .7s .1s ease both}
+  .grad{background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{font-size:clamp(.9rem,2vw,1.1rem);color:#94a3b8;max-width:560px;margin:0 auto 2rem;line-height:1.7;animation:fadeup .7s .2s ease both}
+  .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;animation:fadeup .7s .3s ease both}
+  .btn-p{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;
+    font-weight:700;font-size:.95rem;padding:.8rem 1.75rem;border-radius:50px;
+    border:none;cursor:pointer;box-shadow:0 6px 20px rgba(124,58,237,.4);
+    transition:transform .2s,box-shadow .2s;text-decoration:none;font-family:inherit;
+  }
+  .btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(124,58,237,.5)}
+  .btn-s{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(255,255,255,.08);color:#f1f5f9;border:1.5px solid rgba(255,255,255,.2);
+    font-weight:600;font-size:.95rem;padding:.8rem 1.75rem;border-radius:50px;
+    cursor:pointer;transition:all .2s;text-decoration:none;font-family:inherit;
+  }
+  .btn-s:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+  .stats{
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:1rem 1.5rem;backdrop-filter:blur(10px);
+    animation:fadeup .7s .4s ease both;
+  }
+  .st{padding:.4rem 1.25rem;text-align:center}
+  .sn{display:block;font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sl{font-size:.75rem;color:#64748b;margin-top:.1rem}
+  .sdiv{width:1px;height:36px;background:rgba(255,255,255,.08)}
+  @keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  @media(max-width:600px){.stats{flex-direction:column;gap:.5rem}.sdiv{display:none}.cta{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="circuit"></div>
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="dot"></span>Năm học 2025–2026 đang diễn ra</div>
+    <h1 class="title">Học Công Nghệ<br/><span class="grad">Thông Minh & Sáng Tạo</span></h1>
+    <p class="sub">Nền tảng học tập <strong style="color:#f1f5f9">Công Nghệ THCS</strong> với bài giảng tương tác, trắc nghiệm thông minh và kho tài liệu phong phú dành cho học sinh lớp 6–9.</p>
+    <div class="cta">
+      <a href="#" class="btn-p">🚀 Khám Phá Ngay</a>
+      <a href="#" class="btn-s">📖 Xem Bài Học</a>
+    </div>
+    <div class="stats">
+      <div class="st"><span class="sn">24+</span><span class="sl">Chủ đề</span></div>
+      <div class="sdiv"></div>
+      <div class="st"><span class="sn">120+</span><span class="sl">Bài học</span></div>
+      <div class="sdiv"></div>
+      <div class="st"><span class="sn">500+</span><span class="sl">Câu hỏi</span></div>
+      <div class="sdiv"></div>
+      <div class="st"><span class="sn">Miễn phí</span><span class="sl">100%</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
